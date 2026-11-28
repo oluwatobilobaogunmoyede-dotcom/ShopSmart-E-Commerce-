@@ -1,0 +1,321 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}Home | ShopSmart{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8fafc;
+        color: #172033;
+    }
+
+    .shopsmart-hero {
+        background: linear-gradient(125deg, #10213d, #174b70);
+        color: white;
+        overflow: hidden;
+        border-radius: 20px;
+    }
+
+    .shopsmart-hero .lead {
+        color: #e2e8f0;
+        max-width: 540px;
+    }
+
+    .hero-icon {
+        font-size: clamp(6rem, 15vw, 11rem);
+        line-height: 1.2;
+        filter: drop-shadow(0 12px 20px #0003);
+    }
+
+    .benefit-card {
+        background: white;
+        border: 1px solid #e8edf3;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        transition: transform .2s ease;
+    }
+
+    .benefit-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .product-card {
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform .2s ease, box-shadow .2s ease;
+        height: 100%;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px #17203314 !important;
+    }
+
+    .product-image,
+    .product-placeholder {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        background: #edf2f7;
+    }
+
+    .product-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+    }
+
+    .product-card .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #172033;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #14532d;
+    }
+
+    .section-heading {
+        font-weight: 800;
+        color: #10213d;
+    }
+
+    .empty-products {
+        background: white;
+        border: 1px dashed #cbd5e1;
+        border-radius: 15px;
+    }
+
+    .product-card .btn {
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 575.98px) {
+        .product-image,
+        .product-placeholder {
+            height: 150px;
+        }
+
+        .product-card .card-body {
+            padding: .85rem;
+        }
+
+        .shopsmart-hero h1 {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+
+
+<div class="container py-4">
+
+    <!-- HERO SECTION -->
+    <section class="shopsmart-hero p-4 p-md-5 mb-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+
+                <span class="badge bg-warning text-dark mb-3">
+                    Welcome to ShopSmart
+                </span>
+
+                <h1 class="display-4 fw-bold">
+                    Shop Smarter.<br>
+                    Live Better.
+                </h1>
+
+                <p class="lead mt-3">
+                    Discover quality products at great prices.
+                    Enjoy a simple, convenient and reliable shopping experience.
+                </p>
+
+                <a href="#products"
+                   class="btn btn-warning btn-lg mt-3 fw-bold">
+                    Explore Products →
+                </a>
+
+            </div>
+
+            <div class="col-md-5 text-center d-none d-md-block">
+                <div class="hero-icon">🛍️</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BENEFITS SECTION -->
+    <section class="row g-3 mb-5">
+
+        <div class="col-md-4">
+            <div class="benefit-card">
+                <div class="fs-2 mb-2">🚚</div>
+
+                <h5 class="fw-bold">Convenient Shopping</h5>
+
+                <p class="text-muted mb-0">
+                    Browse and shop for your favourite products easily.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="benefit-card">
+                <div class="fs-2 mb-2">💳</div>
+
+                <h5 class="fw-bold">Easy Checkout</h5>
+
+                <p class="text-muted mb-0">
+                    Enjoy a straightforward shopping experience.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="benefit-card">
+                <div class="fs-2 mb-2">⭐</div>
+
+                <h5 class="fw-bold">Quality Products</h5>
+
+                <p class="text-muted mb-0">
+                    Discover products selected for your needs.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h2 class="section-heading mb-1">
+                    Featured Products
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Explore our available products.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for product in products %}
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="card product-card shadow-sm">
+
+                    <!-- PRODUCT IMAGE -->
+                    {% if product.image_url %}
+
+                        <img
+                            src="{{ product.image_url }}"
+                            class="product-image"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                        <div class="product-placeholder" style="display:none;">
+                            🛍️
+                        </div>
+
+                    {% else %}
+
+                        <div class="product-placeholder">
+                            🛍️
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- PRODUCT DETAILS -->
+                    <div class="card-body d-flex flex-column">
+
+                        <h5 class="card-title">
+                            {{ product.name }}
+                        </h5>
+
+                        <p class="text-muted small">
+                            {{ product.description|truncatewords:12 }}
+                        </p>
+
+                        <div class="product-price mb-3">
+                            ₦{{ product.price|floatformat:2 }}
+                        </div>
+
+                        {% if product.stock > 0 %}
+
+                            <span class="badge bg-success mb-3 align-self-start">
+                                In Stock: {{ product.stock }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger mb-3 align-self-start">
+                                Out of Stock
+                            </span>
+
+                        {% endif %}
+
+
+                        <a
+                            href="{% url 'store:product_detail' slug=product.slug %}"
+                            class="btn btn-dark w-100 mt-auto"
+                        >
+                            View Product
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <!-- EMPTY PRODUCTS -->
+            <div class="col-12">
+
+                <div class="empty-products text-center p-5">
+
+                    <div class="display-3">📦</div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Products Available Yet
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Please check back soon for exciting products.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

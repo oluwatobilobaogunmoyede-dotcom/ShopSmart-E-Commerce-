@@ -1,0 +1,336 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} | ShopSmart{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8fafc;
+        color: #172033;
+    }
+
+    .breadcrumb-nav {
+        font-size: .9rem;
+        color: #64748b;
+    }
+
+    .breadcrumb-nav a {
+        color: #174b70;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .breadcrumb-nav a:hover {
+        color: #10213d;
+        text-decoration: underline;
+    }
+
+    .detail-image {
+        background: white;
+        border: 1px solid #e8edf3;
+        border-radius: 20px;
+        overflow: hidden;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .detail-image img {
+        width: 100%;
+        height: 450px;
+        object-fit: contain;
+        display: block;
+        padding: 15px;
+    }
+
+    .image-placeholder {
+        width: 100%;
+        min-height: 400px;
+        background: #edf2f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+    }
+
+    .image-placeholder span {
+        font-size: 6rem;
+    }
+
+    .image-placeholder small {
+        font-weight: 800;
+        letter-spacing: 4px;
+        margin-top: 10px;
+    }
+
+    .eyebrow {
+        color: #174b70;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .product-title {
+        color: #10213d;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+    }
+
+    .price {
+        color: #14532d;
+        font-weight: 800;
+    }
+
+    .product-description {
+        color: #64748b;
+        line-height: 1.8;
+        font-size: 1.05rem;
+    }
+
+    .stock-badge {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-size: .85rem;
+        font-weight: 700;
+    }
+
+    .in-stock {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .out-stock {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .quantity-input {
+        max-width: 120px;
+        height: 52px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .add-cart-btn {
+        background: #fbbf24;
+        color: #10213d;
+        border: none;
+        border-radius: 10px;
+        font-weight: 800;
+        padding: 12px 28px;
+        transition: .2s ease;
+    }
+
+    .add-cart-btn:hover {
+        background: #f59e0b;
+        color: #10213d;
+        transform: translateY(-2px);
+    }
+
+    .add-cart-btn:disabled {
+        background: #cbd5e1;
+        color: #64748b;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .product-info {
+        background: white;
+        padding: 30px;
+        border: 1px solid #e8edf3;
+        border-radius: 20px;
+    }
+
+    .product-feature {
+        border-top: 1px solid #e8edf3;
+        margin-top: 25px;
+        padding-top: 20px;
+        color: #64748b;
+    }
+
+    @media(max-width: 767px) {
+        .detail-image {
+            min-height: 280px;
+        }
+
+        .detail-image img {
+            height: 300px;
+        }
+
+        .image-placeholder {
+            min-height: 280px;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+    }
+</style>
+
+
+<div class="container py-5">
+
+    <!-- BREADCRUMB -->
+    <nav class="breadcrumb-nav mb-4">
+
+        <a href="{% url 'store:home' %}">
+            Home
+        </a>
+
+        <span class="mx-2">/</span>
+
+        <span>{{ product.name }}</span>
+
+    </nav>
+
+
+    <!-- PRODUCT DETAILS -->
+    <div class="row g-4 g-lg-5 align-items-start">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="col-md-6">
+
+            <div class="detail-image">
+
+                {% if product.image_url %}
+
+                    <img
+                        src="{{ product.image_url }}"
+                        alt="{{ product.name }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-placeholder" style="display:none;">
+                        <span>🛍️</span>
+                        <small>SHOPSMART</small>
+                    </div>
+
+                {% else %}
+
+                    <div class="image-placeholder">
+                        <span>🛍️</span>
+                        <small>SHOPSMART</small>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="col-md-6">
+
+            <div class="product-info">
+
+                <span class="eyebrow">
+                    {{ product.category.name|default:'Featured Product' }}
+                </span>
+
+                <h1 class="product-title mt-3">
+                    {{ product.name }}
+                </h1>
+
+                <!-- PRICE -->
+                <p class="display-6 price my-3">
+                    ₦{{ product.price|floatformat:2 }}
+                </p>
+
+                <!-- DESCRIPTION -->
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+
+                <!-- STOCK STATUS -->
+                <div class="my-4">
+
+                    {% if product.stock > 0 %}
+
+                        <span class="stock-badge in-stock">
+                            <i class="bi bi-check-circle-fill"></i>
+                            In Stock: {{ product.stock }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="stock-badge out-stock">
+                            <i class="bi bi-x-circle-fill"></i>
+                            Currently Out of Stock
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ADD TO CART -->
+                <form
+                    method="post"
+                    action="{% url 'store:cart_add' product.id %}"
+                    class="d-flex flex-wrap gap-3 mt-4"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        class="form-control quantity-input"
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        max="{{ product.stock }}"
+                        value="1"
+                        aria-label="Quantity"
+                        required
+                        {% if not product.stock %}disabled{% endif %}
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn add-cart-btn btn-lg"
+                        {% if not product.stock %}disabled{% endif %}
+                    >
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Add to Cart
+                    </button>
+
+                </form>
+
+
+                <!-- PRODUCT FEATURES -->
+                <div class="product-feature">
+
+                    <p>
+                        <i class="bi bi-shield-check text-success me-2"></i>
+                        Quality products
+                    </p>
+
+                    <p>
+                        <i class="bi bi-truck text-primary me-2"></i>
+                        Convenient shopping
+                    </p>
+
+                    <p class="mb-0">
+                        <i class="bi bi-credit-card text-primary me-2"></i>
+                        Easy checkout
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
